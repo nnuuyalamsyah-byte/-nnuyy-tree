@@ -24,7 +24,10 @@ export default async function handler(req, res) {
       const e = Date.now() + 7 * 864e5;
       return res.json({ token: e + '.' + sign(e) });
     }
-    if (a === 'config' && req.method === 'GET') {
+    if (a === 'config' && req.method === 'GET') {res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+      const id = process.env.BLOB_READ_WRITE_TOKEN.split('_')[3].toLowerCase();
+      const r0 = await fetch(`https://${id}.public.blob.vercel-storage.com/${K}?t=${Date.now()}`);
+      if (r0.ok) return res.json(await r0.json());
       const { blobs } = await list({ prefix: K });
       const b = blobs.find(x => x.pathname === K);
       if (!b) return res.json({});
