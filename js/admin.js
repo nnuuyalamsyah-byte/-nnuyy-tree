@@ -5,7 +5,7 @@ const LOCAL_PW='admin123';
 const get=p=>p.split('.').reduce((o,k)=>o?.[k],cfg);
 const set=(p,v)=>{const k=p.split('.'),l=k.pop();k.reduce((o,x)=>o[x],cfg)[l]=v};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.className='on';setTimeout(()=>t.className='',2500)};
-const S=[
+const S=[['Verifikasi',[['noverify','check','Sembunyikan centang biru']]],
 ['Umum',[['title','text','Judul tab browser'],['name','text','Nama'],['bio','area','Deskripsi'],['footer','text','Teks footer']]],
 ['Foto Profil',[['photo','img','Ganti foto profil',900],['pw','range','Lebar (px)',[40,400]],['ph','range','Tinggi (px)',[40,400]],['pr','range','Bentuk (0 kotak – 50 bulat)',[0,50]],['px','range','Posisi X %',[0,100]],['py','range','Posisi Y %',[0,100]],['pz','range','Zoom %',[100,300]]]],
 ['Background',[['bg','img','Ganti foto background',1920],['bgBlur','range','Blur background',[0,30]],['dim','range','Gelapkan %',[0,90]],['c1','color','Warna gradasi 1'],['c2','color','Warna gradasi 2']]],
