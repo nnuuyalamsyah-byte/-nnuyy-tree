@@ -34,7 +34,7 @@ const safe=u=>/^(https?:|mailto:|tel:)/i.test(u)?u:'https://'+u;
 export function render(c,el=document.getElementById('app')){
  const r=document.documentElement.style;
  Object.entries({'--acc':c.accent,'--tx':c.text,'--gl':c.glass/100,'--bl':c.blur+'px','--glow':c.glow/100,'--rd':c.round+'px','--is':c.isize+'px','--ir':{circle:'50%',rounded:'30%',square:'4px'}[c.ishape]||'30%','--c1':c.c1,'--c2':c.c2,'--dim':c.dim/100,'--bgb':c.bgBlur+'px'}).forEach(([k,v])=>r.setProperty(k,v));
- document.title=c.title;
+ document.title=c.title;document.body.dataset.v=c.noverify?0:1;
  document.getElementById('bg').style.backgroundImage=c.bg?`url("${c.bg}")`:'';
  document.body.className=['float','shine'].filter(k=>c.fx[k]).map(k=>'fx-'+k).join(' ');
  el.innerHTML=`<div class="card glass ${c.fx.tilt?'tilt':''}"><div class="av" style="width:${c.pw}px;height:${c.ph}px;border-radius:${c.pr}%">${c.photo?`<img src="${esc(c.photo)}" style="object-position:${c.px}% ${c.py}%;transform:scale(${c.pz/100})">`:'<span>'+esc((c.name||'?')[0])+'</span>'}</div>
